@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusaStat — Portal Statistik Indonesia</title>
+<meta name="description" content="NusaStat: portal statistik Indonesia — penduduk, ekonomi, harga, ketenagakerjaan, dan perbandingan provinsi. Angka resmi BPS, disajikan jelas.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span>
+        <span class="brand-name">NusaStat</span><br>
+        <span class="brand-tag">Portal Statistik Indonesia</span>
+      </span>
+    </a>
+    <form class="top-search" id="topSearch" role="search">
+      <input type="search" id="topSearchInput" placeholder="Cari provinsi, mis. Jawa Barat" aria-label="Cari provinsi">
+      <button type="submit">Cari</button>
+    </form>
+  </div>
+</header>
+<nav class="mainnav" aria-label="Navigasi utama">
+  <div class="mainnav-inner" id="mainNav">
+    <a href="#/" data-route="">Beranda</a>
+    <a href="#/penduduk" data-route="penduduk">Penduduk</a>
+    <a href="#/ekonomi" data-route="ekonomi">Ekonomi</a>
+    <a href="#/harga" data-route="harga">Harga &amp; Inflasi</a>
+    <a href="#/kerja" data-route="kerja">Ketenagakerjaan</a>
+    <a href="#/provinsi" data-route="provinsi">Provinsi</a>
+    <a href="#/metodologi" data-route="metodologi">Metodologi</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ OVERVIEW ============ -->
+<section class="page" id="page-overview">
+  <p class="kicker">Indonesia &middot; Data resmi BPS</p>
+  <h1>Indonesia dalam angka</h1>
+  <p class="lede">Gambaran ringkas keadaan Indonesia: berapa penduduknya, seberapa besar ekonominya, bagaimana harga dan lapangan kerja bergerak — semua dengan tahun dan sumber yang jelas.</p>
+
+  <div class="controls" role="group" aria-label="Pilih tahun">
+    <label>Tahun data:</label>
+    <button class="pill year-pill" data-year="2020">2020</button>
+    <button class="pill year-pill" data-year="2021">2021</button>
+    <button class="pill year-pill" data-year="2022">2022</button>
+    <button class="pill year-pill" data-year="2023">2023</button>
+    <button class="pill year-pill on" data-year="2024">2024</button>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">Penduduk</div>
+      <div class="value"><span id="kpiPop">281,60</span> <span class="unit">juta</span></div>
+      <div class="delta up" id="kpiPopDelta">+0,9% dari 2023</div>
+      <div class="foot">Proyeksi BPS, <span class="kpi-year">2024</span></div>
+    </div>
+    <div class="kpi">
+      <div class="label">PDB harga berlaku</div>
+      <div class="value">Rp <span id="kpiGdp">22.139</span> <span class="unit">triliun</span></div>
+      <div class="delta up" id="kpiGdpDelta">Tumbuh 5,03%</div>
+      <div class="foot">BPS, <span class="kpi-year">2024</span></div>
+    </div>
+    <div class="kpi">
+      <div class="label">Inflasi (yoy, Des)</div>
+      <div class="value"><span id="kpiInf">1,57</span><span class="unit">%</span></div>
+      <div class="delta down" id="kpiInfDelta">Turun dari 2,61% (2023)</div>
+      <div class="foot">BPS, Desember <span class="kpi-year">2024</span></div>
+    </div>
+    <div class="kpi">
+      <div class="label">Pengangguran terbuka</div>
+      <div class="value"><span id="kpiUnemp">4,91</span><span class="unit">%</span></div>
+      <div class="delta up" id="kpiUnempDelta">Turun dari 5,32% (2023)</div>
+      <div class="foot">BPS, Agustus <span class="kpi-year">2024</span></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card chart-box">
+      <p class="chart-title">Penduduk Indonesia, 2020–2024</p>
+      <p class="chart-sub">Juta jiwa &middot; Sumber: BPS (Sensus 2020 &amp; proyeksi)</p>
+      <div id="chartPop"></div>
+    </div>
+    <div class="card chart-box">
+      <p class="chart-title">Pertumbuhan ekonomi, 2020–2024</p>
+      <p class="chart-sub">PDB riil, % per tahun &middot; Sumber: BPS</p>
+      <div id="chartGrowth"></div>
+    </div>
+  </div>
+
+  <h2>Provinsi terpadat</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Provinsi</th><th>Pulau</th><th>Penduduk 2024 (juta)</th><th>Pangsa PDRB</th></tr></thead>
+      <tbody id="topProvinces"></tbody>
+    </table>
+  </div>
+  <p><a href="#/provinsi">Lihat semua provinsi &rarr;</a></p>
+
+  <h2>Rilis terbaru</h2>
+  <div class="card">
+    <ul class="fact-list">
+      <li><span class="k">Pertumbuhan ekonomi 2024</span><span class="v">5,03% &middot; BPS, Feb 2025</span></li>
+      <li><span class="k">Inflasi Desember 2024 (yoy)</span><span class="v">1,57% &middot; BPS, Jan 2025</span></li>
+      <li><span class="k">Tingkat pengangguran Agustus 2024</span><span class="v">4,91% &middot; BPS, Nov 2024</span></li>
+      <li><span class="k">Tingkat kemiskinan Maret 2024</span><span class="v">9,03% &middot; BPS, Jul 2024</span></li>
+      <li><span class="k">Indeks Pembangunan Manusia 2024</span><span class="v">75,02 &middot; BPS, Nov 2024</span></li>
+    </ul>
+  </div>
+  <p class="source-note">Sumber: Badan Pusat Statistik (BPS). Angka dibulatkan. NusaStat adalah situs independen dan tidak berafiliasi dengan BPS. <a href="#/metodologi">Cara kami menyusun data &rarr;</a></p>
+</section>
+
+<!-- ============ POPULATION ============ -->
+<section class="page" id="page-penduduk">
+  <p class="kicker">Penduduk</p>
+  <h1>Penduduk Indonesia: 281,6 juta jiwa</h1>
+  <p class="lede">Indonesia adalah negara berpenduduk terbesar keempat di dunia. Lebih dari separuh penduduk tinggal di Pulau Jawa, dan hampir tujuh dari sepuluh penduduk berada pada usia kerja.</p>
+
+  <div class="grid-2">
+    <div class="card chart-box">
+      <p class="chart-title">Jumlah penduduk, 2020–2024</p>
+      <p class="chart-sub">Juta jiwa &middot; Sumber: BPS</p>
+      <div id="chartPop2"></div>
+    </div>
+    <div class="card">
+      <p class="chart-title">Struktur umur, 2024</p>
+      <p class="chart-sub">Pangsa penduduk menurut kelompok umur &middot; BPS</p>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <div id="chartAge"></div>
+        <ul class="fact-list" style="flex:1;min-width:200px">
+          <li><span class="k">0–14 tahun</span><span class="v">67,9 jt (24,1%)</span></li>
+          <li><span class="k">15–64 tahun</span><span class="v">193,9 jt (68,9%)</span></li>
+          <li><span class="k">65+ tahun</span><span class="v">19,8 jt (7,0%)</span></li>
+          <li><span class="k">Rasio ketergantungan</span><span class="v">45,2</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h2>Pertumbuhan penduduk</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Tahun</th><th>Penduduk (juta)</th><th>Pertumbuhan</th><th>Keterangan</th></tr></thead>
+      <tbody id="popTable"></tbody>
+    </table>
+  </div>
+
+  <div class="grid-2" style="margin-top:18px">
+    <div class="card">
+      <h3>Di mana penduduk tinggal</h3>
+      <ul class="fact-list">
+        <li><span class="k">Pulau Jawa</span><span class="v">±56% penduduk</span></li>
+        <li><span class="k">Pulau Sumatera</span><span class="v">±21% penduduk</span></li>
+        <li><span class="k">Kalimantan, Sulawesi, lainnya</span><span class="v">±23% penduduk</span></li>
+        <li><span class="k">Provinsi terpadat</span><span class="v">Jawa Barat, 50,35 jt</span></li>
+        <li><span class="k">Kepadatan tertinggi</span><span class="v">DKI Jakarta, ±15.900/km&sup2;</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Kesejahteraan penduduk</h3>
+      <ul class="fact-list">
+        <li><span class="k">Harapan hidup</span><span class="v">73,93 tahun (2024)</span></li>
+        <li><span class="k">Indeks Pembangunan Manusia</span><span class="v">75,02 (2024)</span></li>
+        <li><span class="k">Rasio gini</span><span class="v">0,379 (Mar 2024)</span></li>
+        <li><span class="k">Penduduk miskin</span><span class="v">9,03% (Mar 2024)</span></li>
+      </ul>
+      <p class="sub">Sumber: BPS, 2024.</p>
+    </div>
+  </div>
+  <p class="source-note">Sumber: BPS — Sensus Penduduk 2020 dan proyeksi penduduk 2021–2024. Rasio ketergantungan = penduduk 0–14 dan 65+ per 100 penduduk usia kerja.</p>
+</section>
+
+<!-- ============ ECONOMY ============ -->
+<section class="page" id="page-ekonomi">
+  <p class="kicker">Ekonomi</p>
+  <h1>Ekonomi Indonesia: Rp22.139 triliun</h1>
+  <p class="lede">Perekonomian Indonesia tumbuh 5,03% pada 2024. Industri pengolahan adalah penyumbang terbesar terhadap PDB, diikuti perdagangan dan pertanian.</p>
+
+  <div class="grid-2">
+    <div class="card chart-box">
+      <p class="chart-title">PDB harga berlaku, 2020–2024</p>
+      <p class="chart-sub">Rp triliun &middot; Sumber: BPS</p>
+      <div id="chartGdp"></div>
+    </div>
+    <div class="card chart-box">
+      <p class="chart-title">PDB menurut lapangan usaha, 2024</p>
+      <p class="chart-sub">Pangsa terhadap PDB, % &middot; Sumber: BPS</p>
+      <div id="chartSectors"></div>
+    </div>
+  </div>
+
+  <h2>PDB dan pertumbuhan</h2>
+  <div class="controls" role="group" aria-label="Sorot tahun">
+    <label>Sorot tahun:</label>
+    <button class="pill gdp-pill" data-year="2020">2020</button>
+    <button class="pill gdp-pill" data-year="2021">2021</button>
+    <button class="pill gdp-pill" data-year="2022">2022</button>
+    <button class="pill gdp-pill" data-year="2023">2023</button>
+    <button class="pill gdp-pill on" data-year="2024">2024</button>
+  </div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Tahun</th><th>PDB harga berlaku (Rp triliun)</th><th>Pertumbuhan riil</th><th>PDB per kapita (Rp juta)</th></tr></thead>
+      <tbody id="gdpTable"></tbody>
+    </table>
+  </div>
+
+  <div class="callout"><strong>Yang perlu diketahui:</strong> PDB per kapita 2024 sekitar Rp78,6 juta. Pertumbuhan 2024 ditopang konsumsi rumah tangga dan investasi, sementara ekspor tumbuh lebih lambat. Angka 2020 mencerminkan kontraksi pandemi COVID-19.</div>
+  <p class="source-note">Sumber: BPS — Berita Resmi Statistik PDB 2024. PDB per kapita dihitung dari PDB harga berlaku dibagi jumlah penduduk pertengahan tahun.</p>
+</section>
+
+<!-- ============ PRICES ============ -->
+<section class="page" id="page-harga">
+  <p class="kicker">Harga &amp; Inflasi</p>
+  <h1>Inflasi 2024: 1,57%</h1>
+  <p class="lede">Inflasi Indonesia pada Desember 2024 sebesar 1,57% (year-on-year) — terendah dalam lima tahun terakhir dan berada dalam sasaran Bank Indonesia sebesar 2,5% ± 1%.</p>
+
+  <div class="grid-2">
+    <div class="card chart-box">
+      <p class="chart-title">Inflasi bulanan 2024 (yoy)</p>
+      <p class="chart-sub">% per bulan &middot; Sumber: BPS</p>
+      <div id="chartInflMonthly"></div>
+    </div>
+    <div class="card chart-box">
+      <p class="chart-title">Inflasi tahunan, 2020–2024</p>
+      <p class="chart-sub">% Desember (yoy) &middot; Sumber: BPS</p>
+      <div id="chartInflAnnual"></div>
+    </div>
+  </div>
+
+  <h2>Inflasi tahunan</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Tahun</th><th>Inflasi Desember (yoy)</th><th>Catatan</th></tr></thead>
+      <tbody id="inflTable"></tbody>
+    </table>
+  </div>
+
+  <div class="grid-2" style="margin-top:18px">
+    <div class="card">
+      <h3>Apa yang menggerakkan harga 2024</h3>
+      <ul class="fact-list">
+        <li><span class="k">Pangan bergejolak</span><span class="v">Beras, cabai, bawang</span></li>
+        <li><span class="k">Harga diatur pemerintah</span><span class="v">BBM, tarif listrik</span></li>
+        <li><span class="k">Inflasi inti</span><span class="v">±2% sepanjang 2024</span></li>
+        <li><span class="k">Sasaran Bank Indonesia</span><span class="v">2,5% ± 1%</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Membaca angka inflasi</h3>
+      <p>Inflasi <em>year-on-year</em> membandingkan harga bulan ini dengan bulan yang sama tahun lalu. Angka di bawah 2% berarti harga naik pelan; di atas 5% — seperti pada 2022 — berarti daya beli tertekan dan biasanya memicu kenaikan suku bunga.</p>
+    </div>
+  </div>
+  <p class="source-note">Sumber: BPS — Indeks Harga Konsumen, rilis bulanan 2024. Sasaran inflasi ditetapkan pemerintah bersama Bank Indonesia.</p>
+</section>
+
+<!-- ============ EMPLOYMENT ============ -->
+<section class="page" id="page-kerja">
+  <p class="kicker">Ketenagakerjaan</p>
+  <h1>Pengangguran 4,91% — terendah sejak 2019</h1>
+  <p class="lede">Dari 152,11 juta angkatan kerja pada Agustus 2024, sebanyak 144,64 juta orang bekerja dan 7,47 juta menganggur. Sebagian besar pekerja masih berada di sektor informal.</p>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">Angkatan kerja</div>
+      <div class="value">152,11 <span class="unit">juta</span></div>
+      <div class="foot">BPS, Agustus 2024</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Bekerja</div>
+      <div class="value">144,64 <span class="unit">juta</span></div>
+      <div class="foot">BPS, Agustus 2024</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Pekerja formal</div>
+      <div class="value">40,2<span class="unit">%</span></div>
+      <div class="foot">Dari seluruh pekerja</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Pekerja informal</div>
+      <div class="value">59,8<span class="unit">%</span></div>
+      <div class="foot">Dari seluruh pekerja</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card chart-box">
+      <p class="chart-title">Tingkat pengangguran terbuka, 2020–2024</p>
+      <p class="chart-sub">% angkatan kerja, Agustus &middot; Sumber: BPS</p>
+      <div id="chartUnemp"></div>
+    </div>
+    <div class="card chart-box">
+      <p class="chart-title">Tingkat kemiskinan, 2020–2024</p>
+      <p class="chart-sub">% penduduk, Maret &middot; Sumber: BPS</p>
+      <div id="chartPoverty"></div>
+    </div>
+  </div>
+
+  <h2>Pengangguran menurut tahun</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Tahun (Agustus)</th><th>TPT</th><th>Perubahan</th></tr></thead>
+      <tbody id="unempTable"></tbody>
+    </table>
+  </div>
+  <p class="source-note">Sumber: BPS — Survei Angkatan Kerja Nasional (Sakernas) dan Survei Sosial Ekonomi Nasional (Susenas). TPT = Tingkat Pengangguran Terbuka.</p>
+</section>
+
+<!-- ============ PROVINCES ============ -->
+<section class="page" id="page-provinsi">
+  <p class="kicker">Provinsi</p>
+  <h1>Bandingkan provinsi</h1>
+  <p class="lede">Penduduk, luas wilayah, kepadatan, dan pangsa ekonomi 15 provinsi terbesar Indonesia. Klik judul kolom untuk mengurutkan, ketik untuk mencari, atau saring menurut pulau.</p>
+
+  <div class="controls">
+    <input type="search" id="provSearch" placeholder="Cari provinsi…" aria-label="Cari provinsi">
+    <span id="provCount" class="sub"></span>
+  </div>
+  <div class="controls" role="group" aria-label="Saring pulau">
+    <button class="pill island-pill on" data-island="">Semua pulau</button>
+    <button class="pill island-pill" data-island="Jawa">Jawa</button>
+    <button class="pill island-pill" data-island="Sumatera">Sumatera</button>
+    <button class="pill island-pill" data-island="Kalimantan">Kalimantan</button>
+    <button class="pill island-pill" data-island="Sulawesi">Sulawesi</button>
+    <button class="pill island-pill" data-island="Bali &amp; Nusa Tenggara">Bali &amp; NT</button>
+    <button class="pill island-pill" data-island="Papua">Papua</button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data" id="provTable">
+      <thead><tr>
+        <th class="sortable" data-key="name">Provinsi &#8597;</th>
+        <th class="sortable" data-key="island">Pulau &#8597;</th>
+        <th class="sortable" data-key="pop">Penduduk 2024 (juta) &#8597;</th>
+        <th class="sortable" data-key="area">Luas (km&sup2;) &#8597;</th>
+        <th class="sortable" data-key="density">Kepadatan (jiwa/km&sup2;) &#8597;</th>
+        <th class="sortable" data-key="gdpShare">Pangsa PDRB &#8597;</th>
+      </tr></thead>
+      <tbody id="provBody"></tbody>
+    </table>
+  </div>
+  <p id="provEmpty" class="empty" hidden>Tidak ada provinsi yang cocok dengan pencarian Anda.</p>
+
+  <div class="callout"><strong>Fakta menarik:</strong> DKI Jakarta hanya seluas 664 km&sup2; — lebih kecil dari Kabupaten Bogor — tetapi menyumbang 17,6% PDB nasional dan dihuni 10,56 juta orang, sehingga kepadatannya mencapai sekitar 15.900 jiwa per km&sup2;.</div>
+  <p class="source-note">Sumber: BPS — proyeksi penduduk 2024, luas wilayah, dan PDRB 2024. Kepadatan dihitung dari penduduk dibagi luas wilayah. Tabel menampilkan 15 provinsi terbesar; data lengkap 38 provinsi tersedia pada rilis BPS.</p>
+</section>
+
+<!-- ============ METHODOLOGY ============ -->
+<section class="page" id="page-metodologi">
+  <p class="kicker">Metodologi &amp; Tentang</p>
+  <h1>Cara NusaStat menyusun data</h1>
+  <p class="lede">NusaStat adalah situs statistik independen tentang Indonesia. Kami tidak mengambil data dari situs lain secara langsung — setiap angka di halaman ini disusun dari publikasi resmi Badan Pusat Statistik (BPS) dan ditampilkan beserta tahun dan sumbernya.</p>
+
+  <h2>Sumber data</h2>
+  <div class="card">
+    <ul class="fact-list">
+      <li><span class="k">Penduduk</span><span class="v">Sensus Penduduk 2020 &amp; proyeksi BPS</span></li>
+      <li><span class="k">PDB &amp; pertumbuhan</span><span class="v">Berita Resmi Statistik BPS</span></li>
+      <li><span class="k">Inflasi</span><span class="v">Indeks Harga Konsumen BPS</span></li>
+      <li><span class="k">Ketenagakerjaan</span><span class="v">Sakernas BPS</span></li>
+      <li><span class="k">Kemiskinan &amp; IPM</span><span class="v">Susenas &amp; rilis IPM BPS</span></li>
+    </ul>
+  </div>
+
+  <h2>Prinsip penyajian</h2>
+  <div class="grid-3">
+    <div class="card"><h3>1. Tahun selalu disebut</h3><p>Setiap angka disertai tahun rujukan dan sumbernya, supaya pembaca tahu seberapa segar data itu.</p></div>
+    <div class="card"><h3>2. Dibulatkan dengan jujur</h3><p>Angka dibulatkan ke satu atau dua desimal. Kepadatan provinsi dihitung dari penduduk dibagi luas wilayah.</p></div>
+    <div class="card"><h3>3. Tanpa jaringan</h3><p>Seluruh isi situs ini tersimpan dalam berkasnya sendiri. Tidak ada pelacak, iklan, atau permintaan ke server lain.</p></div>
+  </div>
+
+  <h2>Definisi singkat</h2>
+  <div class="card">
+    <ul class="fact-list">
+      <li><span class="k">PDB harga berlaku</span><span class="v">Nilai seluruh barang &amp; jasa setahun, harga tahun berjalan</span></li>
+      <li><span class="k">Inflasi yoy</span><span class="v">Kenaikan harga dibanding bulan yang sama tahun lalu</span></li>
+      <li><span class="k">TPT</span><span class="v">Penganggur dibagi angkatan kerja</span></li>
+      <li><span class="k">IPM</span><span class="v">Indeks Pembangunan Manusia (0–100)</span></li>
+      <li><span class="k">Rasio gini</span><span class="v">Ketimpangan (0 = merata, 1 = timpang)</span></li>
+    </ul>
+  </div>
+
+  <h2>Penafian</h2>
+  <p>NusaStat bukan situs resmi pemerintah dan tidak berafiliasi dengan Badan Pusat Statistik. Angka di sini disusun ulang dari publikasi BPS untuk kemudahan membaca; untuk keputusan resmi, rujuk langsung ke publikasi BPS di bps.go.id. Jika menemukan kekeliruan, angka akan diperbaiki pada pembaruan berikutnya.</p>
+  <p class="source-note">Terakhir diperbarui: November 2026. &copy; 2026 NusaStat — konten orisinal, lisensi MIT.</p>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <strong>NusaStat</strong> — Portal Statistik Indonesia. Situs independen, bukan situs resmi BPS.
+    Data: Badan Pusat Statistik (bps.go.id). Angka dibulatkan; lihat <a href="#/metodologi">metodologi</a> untuk sumber dan definisi.
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
